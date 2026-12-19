@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f8f9f6; color: #002626; font: 16px 'Vazirmatn Variable', sans-serif }
+header, ol, li, b, button, .attach, footer { display: flex; align-items: center; gap: 10px }
+header { justify-content: space-between; padding: 14px 6%; background: white; border-bottom: 1px solid #e1e7e3 }
+img { width: 104px }
+main { width: min(620px, 94%); margin: 8vh auto }
+ol { padding: 0 3%; justify-content: space-between; margin-bottom: 32px; font-size: clamp(12px, 3vw, 15px) }
+li { color: #647573; gap: 6px }
+b { justify-content: center; border-radius: 50%; background: #e3ebdc; width: 29px; height: 29px }
+.active { color: #0e4749; font-weight: 700 }
+.active b, .next { background: #0e4749; color: white }
+section { background: white; padding: clamp(20px,5vw,40px); border: 1px solid #dfe7e3; border-radius: 24px; overflow-wrap: anywhere }
+h1 { font-size: 24px; margin: 0 0 22px }
+textarea, .option { font: inherit; width: 100%; border-radius: 14px; padding: 16px; border: 1px solid #bacbc7; color: inherit; margin-bottom: 12px }
+textarea { min-height: 180px; resize: vertical; outline-color: #0e4749 }
+button, .attach { cursor: pointer; font: inherit; font-weight: 600; color: #0e4749; background: transparent; border: none; padding: 10px 0 }
+.attach { position: relative; width: fit-content }
+input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.attach:focus-within { outline: 2px solid teal }
+footer { margin-top: 30px; gap: 22px }
+.next { margin-right: auto; padding: 14px 22px; border-radius: 12px; justify-content: center }
+:disabled { background: #e4ebe9; color: #536765; cursor: default }
+.option { text-align: right; gap: 16px }
+.option span { flex: 1 }
+[aria-pressed=true] { background: #eff6eb; border-color: #0e4749 }
+small { display: block; color: #536765 }
+p { white-space: pre-wrap }
+@media(max-width: 540px) {
+  main { margin: 32px auto }
+  .next { flex: 1 }
+  header { padding: 8px 5% }
+}

@@ -1,0 +1,58 @@
+.visit { background:#f7f7f7; padding:24px 16px; min-height:100dvh; font-size:14px; color:#121c1c }
+.visit h2 {font-size:18px}
+.visit section,.visit .round,.sheet {background:white;border:0;border-radius:20px;box-shadow:0 6px 22px #121c1c12}
+.visit section {padding:16px;margin:16px 0;overflow-wrap:anywhere}
+.visit button,.sheet button {border:0;background:transparent;color:#0e4749;padding:8px;min-height:42px;font-weight:600}
+.visit .round {display:grid;place-items:center;border-radius:50%;width:44px;height:44px}
+.line,.terms {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.line+.line {border-top:1px solid #edf0ef;margin-top:12px;padding-top:12px}
+.visit textarea,.sheet textarea,.sheet input {width:100%;border:1px solid #cedcda;border-radius:12px;background:#f6f9f8;padding:12px;margin:10px 0}
+.sheet textarea {height:130px}
+.visit small {display:block;color:#506967;font-size:13px;margin-block:6px}
+.days,.times {display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}
+.days span {padding:8px 0}
+.times {grid-template-columns:1fr 1fr}
+.visit [aria-pressed] {border-radius:20px;background:#e0f2cb}
+.visit [aria-pressed]:disabled {background:transparent}
+.visit [aria-pressed=true],.visit .cta,.sheet .cta {background:#0e4749;color:white}
+.terms {justify-content:start;padding:12px 0}
+.terms input {accent-color:#0e4749;width:21px;height:21px}
+.visit .cta,.sheet .cta {width:100%;border-radius:12px;min-height:48px}
+.visit .cta:disabled,.sheet .cta:disabled {background:#dfe6e5;color:#5d706e;opacity:1}
+.sheet {position:fixed;bottom:0;top:auto;width:min(402px,100%);margin:0 auto;padding:0;color:#102929;border-radius:22px 22px 0 0}
+.sheet>div {padding:16px;display:grid;gap:8px}
+.sheet button {text-align:right}
+.sheet .cta {text-align:center}
+.sheet::backdrop {background:#00262652}
+.sheet.popup {width:205px;top:min(13vh,115px);bottom:auto;right:max(12px,calc(50vw - 186px));left:auto;border-radius:16px}
+.sheet.popup>div {padding:6px 12px}
+.sheet.popup::backdrop {background:#00262612}
+body:has(dialog[open]) {overflow:hidden}
+.filter,.conversation {display:flex;flex-direction:column;gap:12px}
+.filter .cta {margin-top:auto}
+.choice {display:flex;align-items:center;justify-content:space-between;position:relative;background:white;border-radius:16px;padding:16px;cursor:pointer}
+.choice input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.choice span {display:grid;place-items:center;border:2px solid #526867;border-radius:50%;width:24px;height:24px}
+.choice:has(:checked) {background:#ecf5f4}
+.choice:has(:checked) span {color:white;background:#0e4749;border-color:#0e4749}
+.choice:focus-within {outline:2px solid teal}
+.conversation {position:relative;height:100dvh;background:#f7f7f7;gap:0;font-size:14px}
+.conversation button {border:none;background:transparent;color:inherit;display:grid;place-items:center;min-height:42px}
+.chatHead {background-size:100% auto;aspect-ratio:402/126;position:relative;flex:none}
+.chatHead button {position:absolute;top:56%;width:12%;height:38%;left:2%}
+.chatHead button:nth-child(2) {left:14%}
+.chatHead button:last-child {left:auto;right:3%}
+.conversation aside {background:#eef6f5;padding:10px 16px;font-size:13px}
+.conversation [role=log] {flex:1;overflow:auto;padding:14px}
+.conversation [role=log] small {display:block;text-align:center}
+.conversation p {width:fit-content;max-width:85%;overflow-wrap:anywhere;border-radius:16px 16px 16px 4px;padding:10px 14px;background:white;margin-right:auto;color:#121c1c}
+.conversation p.mine {background:#dcf2c5;margin-inline:0 auto;border-radius:16px 16px 4px 16px}
+.conversation form,.call>div {display:flex;align-items:center;gap:8px}
+.conversation form {margin:12px;background:white;border-radius:28px;padding:4px;box-shadow:0 2px 12px #00262612}
+.conversation form input {min-width:0;flex:1;border:none}
+.conversation form button,.call button {border-radius:50%;width:44px;height:44px}
+.conversation form button:last-child {background:#0e4749;color:white}
+.call {position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:14px;background:#103938;color:white;font-size:20px}
+.call>div {position:absolute;bottom:8%;gap:24px}
+.call button {background:#ffffff24;width:56px;height:56px}
+.call button:last-child {background:#c64242}
