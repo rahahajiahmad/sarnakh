@@ -32,10 +32,12 @@ export function Conversation({id,request,go,back,messages,send}:Props){
     if(log.current) log.current.scrollTop=log.current.scrollHeight
   },[messages])
   return <article className="conversation">
-    <div className="chatHead" style={{backgroundImage:'url(./flow/'+id.replace(':','-')+'.png)'}}>
-      <button aria-label="بازگشت" onClick={back}/>
-      <button aria-label="تماس تصویری" onClick={()=>setCalling(true)}/>
-      <button aria-label="گزینه‌های گفتگو" onClick={()=>go(menu)}/>
+    <div className="chatBar">
+      <button aria-label="گزینه‌های گفتگو" onClick={()=>go(menu)}>⋮</button>
+      <img src={washer?'./mehdi-avatar.jpg':'./repairer-portrait.jpg'} width="40" height="40" alt=""/>
+      <strong>{washer?'مهدی شریفی':'امیر رضایی'}</strong>
+      <button aria-label="تماس تصویری" onClick={()=>setCalling(true)}><Video size={20}/></button>
+      <button aria-label="بازگشت" onClick={back}><ArrowLeft size={20}/></button>
     </div>
     {washer && <aside><strong>قدم پیشنهادی</strong><br/>مشخص کنید لرزش در کدام برنامه بیشتر است و از همین گفت‌وگو خبر بدهید.</aside>}
     <div ref={log} role="log">

@@ -1,3 +1,4 @@
+import {Pages,pages} from './Pages'
 import {Filter, Conversation} from './Conversation'
 import {VisitPage, Sheet, sheets, booking, review, barrier, initialVisit} from './Visit'
 import React, { useEffect, useState } from 'react'
@@ -14,7 +15,7 @@ const form = '192:9316'
 const list = '192:10050'
 const method = '192:9396'
 const editor = '209:15173'
-const entry = '211:15595'
+const reviewing = new URLSearchParams(location.search).get('review')==='1'
 const routes: Record<string, Record<string, string>> = {
   [method]: {'دریافت راهنمایی': '192:9472', 'سپردن کار به متخصص': '192:9411'},
   '192:9485': {'درخواست ویزیت آنلاین': '192:9538', 'درخواست بازدید حضوری': '192:9740'},
@@ -80,6 +81,7 @@ function App() {
     if (id === form && optional) document.getElementById('previous-attempt')?.scrollIntoView({block: 'nearest'})
   }, [id, optional])
   useEffect(() => {
+    if (!reviewing) return
     function handleKey(event: KeyboardEvent) {
       if ((event.target as HTMLElement)?.closest('input, textarea, select, [contenteditable]') || event.ctrlKey || event.altKey || event.metaKey) return
       const target = scenarioKeys[id]?.[event.key.toLowerCase()]
@@ -90,8 +92,10 @@ function App() {
   }, [id])
   useEffect(() => {
     const loading: Record<string, string> = {'192:10231': '192:10211', '192:10350': '192:10334'}
+    if (!reviewing && id==='192:9578') loading[id]='192:9680'
+    if (!reviewing && id==='211:15913') loading[id]='212:15969'
     if (!loading[id]) return
-    const timer = window.setTimeout(() => setPath(previous => [...previous.slice(0, -1), loading[id]]), 650)
+    const timer = window.setTimeout(() => setPath(previous => [...previous.slice(0, -1), loading[id]]), id==='192:9578'||id==='211:15913'?3000:650)
     return () => window.clearTimeout(timer)
   }, [id])
 
@@ -140,6 +144,26 @@ function App() {
     }}/> : activeChat ? <Conversation key={threadKey} id={id} go={go} request={newVisit?description:undefined}
       back={()=>!newVisit&&path.length>1?back():go('192:10211')} messages={threads[threadKey]??[]}
       send={message=>setThreads(previous=>({...previous,[threadKey]:[...(previous[threadKey]??[]),message]}))}/>
+    : pages.includes(id) ? <Pages {...props} start={start} draft={draft}
+        resume={()=>{setDescription(draft);go(form)}}
+        save={()=>{setDraft(description);go(list)}}
+        pay={()=>follow('پرداخت و ورود به گفت‌وگو',[])}/>
+    : id===form ? <article className="visit native">
+        <div className="line"><h2>شرح درخواست</h2><button onClick={back}>بازگشت</button></div>
+        <section><label>چه اتفاقی افتاد؟
+          <textarea rows={5} placeholder="مثلاً از دیشب یخچال صدای تق‌تق می‌دهد." value={description} onChange={e=>setDescription(e.target.value)}/>
+        </label>
+        <small>{description.length.toLocaleString('fa-IR')} نویسه</small>
+        {attachment?<button onClick={()=>setAttachment('')}>حذف پیوست · {attachment}</button>:<button onClick={()=>go('207:14986')}>افزودن عکس یا ویدئو (اختیاری)</button>}</section>
+        <button className="search" aria-expanded={optional} onClick={()=>setOptional(!optional)}>تلاش قبلی (اختیاری)</button>
+        {optional && <section id="previous-attempt">
+          <button onClick={()=>go('211:15723')}>کاری امتحان کرده‌ام</button>
+          <button onClick={()=>go('211:15764')}>هنوز کاری نکرده‌ام</button>
+          <button onClick={()=>setOptional(false)}>یادم نیست</button>
+          <button onClick={()=>{setAttempt('');setResult('');setOptional(false)}}>رد کردن این بخش</button>
+        </section>}
+        <button className="cta" disabled={!description.trim()} onClick={()=>go(method)}>ادامه</button>
+      </article>
     : custom ? <VisitPage {...props}/> : <>
     <div className="screen" style={{aspectRatio: frame.w + '/' + frame.h}}>
       <img src={import.meta.env.BASE_URL + 'flow/' + id.replace(':', '-') + '.png'} alt={frame.name}/>
@@ -153,12 +177,6 @@ function App() {
         const selected = (outcome === label && id === '192:10305')
         return <button key={index} type="button" className={'hotspot' + (selected ? ' selected' : '')} style={position} aria-label={tab ?? label} title={tab ?? label} onClick={() => follow(label, actions ?? [])}/>
       })}
-      {id === form && <>
-        <textarea className="on-frame" style={{inset: '21.3% 8% auto', width: '84%', height: '16%'}} aria-label="شرح درخواست" placeholder="مثلاً از دیشب یخچال صدا می‌دهد." value={description} onChange={event => setDescription(event.target.value)}/>
-        <input className="frame-file" style={{inset: '42.4% auto auto 53.5%', width: '38.6%', height: '4.2%'}} type="file" aria-label="افزودن عکس" accept="image/*,video/*" onChange={event => setAttachment(event.target.files?.[0]?.name ?? '')}/>
-        <button className="hotspot" style={{inset: '54% 4% auto', height: '6%'}} aria-label="تلاش قبلی (اختیاری)" aria-expanded={optional} onClick={() => setOptional(!optional)}/>
-        <button className="on-frame primary" style={{inset: '90.5% 4% auto', height: '6%'}} disabled={!description.trim()} onClick={() => go(method)}>ادامه</button>
-      </>}
       {id === '211:15723' && <>
         <textarea className="on-frame" style={{inset: '27.5% 4% auto', width: '92%', height: '19.5%'}} aria-label="آخرین کاری که کردید" value={attempt} onChange={event => setAttempt(event.target.value)}/>
         <textarea className="on-frame" style={{inset: '52.2% 4% auto', width: '92%', height: '19.5%'}} aria-label="نتیجه چه شد؟" value={result} onChange={event => setResult(event.target.value)}/>
@@ -166,35 +184,15 @@ function App() {
       {['211:15837', '211:15764', '211:15875'].includes(id) && <textarea className="on-frame" style={{inset: (id === '211:15875' ? '38.7%' : '35.5%') + ' 4% auto', width: '92%', height: '19.5%'}} aria-label="توضیح اختیاری" value={notes[id] ?? ''} onChange={event => setNotes({...notes, [id]: event.target.value})}/>}
       {['211:15802', '211:15837', '211:15875'].includes(id) && <button className="hotspot" style={{inset: (id === '211:15802' ? '46%' : '92.7%') + ' 4% auto', height: '5.5%'}} aria-label="رد کردن این بخش" onClick={() => {setOptional(false);go(form)}}/>}
       {['211:15837', '211:15764'].includes(id) && <button className="hotspot" style={{inset: '85.8% 4% auto', height: '5.5%'}} aria-label={id === '211:15837' ? 'درخواست راهنمایی' : 'روش ادامه را انتخاب کنید'} onClick={() => go(method)}/>}
-      {id === method && <button className="hotspot" style={{inset: '47.4% 4% auto', height: '5.5%'}} aria-label="بعداً تصمیم می‌گیرم" onClick={() => {setDraft(description);go(list)}}/>}
     </div>
-    {id === form ? <section className="controls" aria-label="شرح درخواست">
-      <>
-        {attachment && <button onClick={() => setAttachment('')}>حذف پیوست · {attachment}</button>}
-        {optional && <>
-          <label id="previous-attempt">چه کاری امتحان کردید؟<textarea value={attempt} onChange={event => setAttempt(event.target.value)}/></label>
-          <label>چه شد؟<textarea value={result} onChange={event => setResult(event.target.value)}/></label>
-          <button onClick={() => go('211:15723')}>گزارش تلاش</button>
-          <button onClick={() => go('211:15764')}>هنوز کاری نکرده‌ام</button>
-          <button onClick={() => setOptional(false)}>یادم نیست</button>
-          <button onClick={() => {setAttempt(''); setResult(''); setOptional(false)}}>رد کردن این بخش</button>
-        </>}
-      </>
-    </section> : null}
-    {id === list && draft && <section className="controls"><button onClick={() => {setDescription(draft);go(form)}}>ادامهٔ پیش‌نویس · {draft}</button></section>}
     {id === '192:10305' && <section className="controls"><label>توضیح اختیاری<textarea value={notes[id] ?? ''} onChange={event => setNotes({...notes, [id]: event.target.value})}/></label></section>}
-    {scenarios[id] && <details className="controls"><summary>حالت‌های تست</summary>{scenarios[id].filter(([, target]) => frames[target]).map(([label, target]) => <button key={target} onClick={() => go(target)}>{label}</button>)}</details>}
     {['192:10086','212:16173'].includes(id) && <section className="controls">
       <button onClick={()=>go(barrier)}>بررسی مانع و ادامه</button>
     </section>}
     {id==='192:10334' && visit.booked && <section className="controls"><button onClick={()=>go('192:10392')}>{visit.date} · {visit.time} · {visit.address}</button></section>}
-    <nav aria-label="کنترل‌های تست">
-      {path.length > 1 && <button onClick={back}>بازگشت</button>}
-      {id === home && <button onClick={() => go(draft ? '211:15626' : entry)}>درخواست کمک</button>}
-      {id === list && <button onClick={start}>درخواست جدید</button>}
-    </nav>
     </>}
-    {new URLSearchParams(location.search).has('review') && <section className="controls">
+    {reviewing && scenarios[id] && <details className="controls"><summary>حالت‌های تست</summary>{scenarios[id].map(([label,target])=><button key={target} onClick={()=>go(target)}>{label}</button>)}</details>}
+    {reviewing && <section className="controls">
       <label>بازبینی فریم‌های Flow
         <select value={current} onChange={event => go(event.target.value)}>
           {Object.entries(frames).map(([key, value]) => <option key={key} value={key}>{value.name}</option>)}
