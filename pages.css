@@ -23,3 +23,46 @@
 #previous-attempt {position:absolute;inset:61% 4% auto;display:grid;gap:6px}
 #previous-attempt button,.resume,.formStatus button {border:0;background:#edf5f4;color:#0e4749;border-radius:12px;padding:8px}
 .resume {position:absolute;inset:87.3% 4% auto;height:5%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.thread {container-type:inline-size;aspect-ratio:402/874}
+.thread .hotspot {width:11%;height:5%;top:8.25%;border-radius:50%;display:grid;place-items:center;color:white}
+.chatBack {left:2.5%}
+.video {left:14.5%}
+.more {right:3.5%}
+.thread .voice {left:5%;top:64.55%}
+.voice[aria-pressed=true],.transmit:enabled {background:#0e4749}
+.elapsed {position:absolute;top:68.7%;left:18%;width:26%;height:4px;accent-color:#168b79}
+.thread .hang,.thread .microphone,.thread .flip {top:85.4%;height:6%;width:13%}
+.hang {left:17%}
+.microphone {left:43.5%}
+.flip {left:70%}
+.microphone[aria-pressed=true],.flip[aria-pressed=true] {outline:2px solid white}
+.thread .transmit,.thread .clip,.thread .camera {top:92%;height:5.5%}
+.thread .transmit {left:3%;width:12%}
+.clip {right:5%}
+.camera {left:17%}
+.compose {position:absolute;inset:92.6% 16% auto auto;height:4.4%;width:55%;font-size:3.35cqw;border:0;background:white}
+.threadLog {position:absolute;inset:41% 3% 10%;overflow:auto;font-size:3.5cqw}
+.threadLog.cooler {top:72%}
+.threadLog p {background:#dcf2c5;color:#121c1c;border-radius:14px;padding:8px;width:fit-content;max-width:85%;overflow-wrap:anywhere;margin:4px 0}
+.frameDialog {background:transparent;padding:0;border:0;max-width:100%;max-height:100dvh}
+.frameDialog.options {position:fixed;margin:0;top:min(14vh,120px);right:max(12px,calc(50vw - 187px));left:auto;width:200px;border-radius:16px;box-shadow:0 6px 24px #12242426}
+.options button {left:0;width:100%;height:33.333%}
+.options button:nth-of-type(1) {top:0}
+.options button:nth-of-type(2) {top:33.333%}
+.options button:nth-of-type(3) {top:66.666%}
+.frameDialog.full {width:min(100%,402px);margin:auto auto 0}
+.resultNote,.resultPhoto,.appointment {position:absolute}
+.resultNote {inset:67.5% 8% auto;width:84%;height:11%;border:0;background:transparent;resize:none}
+.resultNote:focus,.resultNote:not(:placeholder-shown) {background:white}
+.resultPhoto {inset:80% 8% auto auto;width:32%;height:5%;opacity:0}
+.obstacle {inset:54% 4% auto;height:11%}
+.appointment {top:47%;right:20%;background:white;font-size:13px;pointer-events:none}
+.frameDialog.compact {width:min(92%,370px);margin:auto auto 12px;border-radius:16px}
+.frameInput {position:absolute;right:5%;width:90%;border:none;background:transparent;resize:none;padding:10px;border-radius:12px}
+.frameInput:focus,.frameInput:not(:placeholder-shown) {background:white}
+.keys {position:absolute;inset:34% 6% 40%;display:grid}
+.keys div {display:flex;direction:ltr}
+.keys button {flex:1;background:transparent;border:0}
+.filterFrame {container-type:inline-size}
+.bookingHeader {position:relative;margin:-24px -16px -12px;aspect-ratio:402/270;overflow:hidden}
+.bookingHeader img {width:100%}

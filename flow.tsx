@@ -24,8 +24,8 @@ const routes: Record<string, Record<string, string>> = {
   '212:16732': {'پرداخت و ورود به گفت‌وگو': '192:9971'},
   '192:9699': {'دیدن نوبت‌های بعدی': '192:10334'},
   '192:9971': {Video: '192:10019'},
-  '192:10086': {'گفت‌وگوی ویزیت': '192:9971'},
-  '192:10211': {'امیر رضایی · صدای یخچال': '192:9971'},
+  '192:10086': {'گفت‌وگوی ویزیت': '192:9994'},
+  '192:10211': {'امیر رضایی · صدای یخچال': '192:9994'},
   '212:16663': {'تلاش دوباره': '192:9578'},
 }
 const scenarios: Record<string, [string, string][]> = {
@@ -129,9 +129,13 @@ function App() {
   const props={id,go,back,description,attachment,visit,update}
   const custom = id===booking || id===review || (id==='192:10392' && visit.booked)
   return <main>
-    {sheet && <Sheet activeChat={activeChat} key={sheet} {...props} id={sheet} close={back} muted={muted}
+    {sheet && <Sheet infoTarget={id==='192:9994'?'192:10197':id==='192:9971'?'192:10166':'192:10184'} key={sheet} {...props} id={sheet} close={back} muted={muted}
       toggleMute={()=>{setMuted(!muted);back()}}
-      saveFile={name=>{setAttachment(name);back()}}
+      saveFile={name=>{
+        if(activeChat && name) setThreads(previous=>({...previous,[threadKey]:[...(previous[threadKey]??[]),name]}))
+        else if(!activeChat) setAttachment(name)
+        back()
+      }}
       saveText={value=>{
         if(sheet===editor) setDescription(value)
         else if(sheet==='192:9959') update({note:value})
@@ -169,6 +173,12 @@ function App() {
         <button className="on-frame primary continue" disabled={!description.trim()} onClick={()=>go(method)}>ادامه</button>
       </>}
       {id===list && draft && <button className="resume" onClick={()=>{setDescription(draft);go(form)}}>ادامهٔ پیش‌نویس · {draft}</button>}
+      {id==='192:10305' && <>
+        <textarea className="resultNote" aria-label="توضیح اختیاری" value={notes[id]??''} onChange={event=>setNotes({...notes,[id]:event.target.value})}/>
+        <input className="resultPhoto" type="file" accept="image/*" aria-label="افزودن عکس" onChange={event=>setAttachment(event.target.files?.[0]?.name??'')}/>
+      </>}
+      {id==='192:10086' && <button className="hotspot obstacle" aria-label="بررسی مانع و ادامه" onClick={()=>go(barrier)}/>}
+      {id==='192:10334' && visit.booked && <span className="appointment">{visit.date} · {visit.time}</span>}
       {frame.items.map(([label, x, y, w, h, reactions], index) => {
         if (id===form && label==='کادر ورود') return null
         if (label==='بازگشت' && frame.items.some(item=>item[0]==='محدودهٔ لمس بازگشت')) return null
@@ -190,11 +200,6 @@ function App() {
       {['211:15802', '211:15837', '211:15875'].includes(id) && <button className="hotspot" style={{inset: (id === '211:15802' ? '46%' : '92.7%') + ' 4% auto', height: '5.5%'}} aria-label="رد کردن این بخش" onClick={() => {setOptional(false);go(form)}}/>}
       {['211:15837', '211:15764'].includes(id) && <button className="hotspot" style={{inset: '85.8% 4% auto', height: '5.5%'}} aria-label={id === '211:15837' ? 'درخواست راهنمایی' : 'روش ادامه را انتخاب کنید'} onClick={() => go(method)}/>}
     </div>
-    {id === '192:10305' && <section className="controls"><label>توضیح اختیاری<textarea value={notes[id] ?? ''} onChange={event => setNotes({...notes, [id]: event.target.value})}/></label></section>}
-    {['192:10086','212:16173'].includes(id) && <section className="controls">
-      <button onClick={()=>go(barrier)}>بررسی مانع و ادامه</button>
-    </section>}
-    {id==='192:10334' && visit.booked && <section className="controls"><button onClick={()=>go('192:10392')}>{visit.date} · {visit.time} · {visit.address}</button></section>}
     </>}
     {reviewing && scenarios[id] && <details className="controls"><summary>حالت‌های تست</summary>{scenarios[id].map(([label,target])=><button key={target} onClick={()=>go(target)}>{label}</button>)}</details>}
     {reviewing && <section className="controls">
