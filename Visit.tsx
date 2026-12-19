@@ -82,6 +82,17 @@ export function VisitPage({id,go,back,visit,update,description,attachment}:Props
   const confirmed=id==='192:10392'
   const ready=onsite ? visit.address.trim() && visit.date && visit.time && visit.onsite : visit.online
   const title=confirmed?'نوبت بازدید حضوری':onsite?'مرور و ثبت بازدید حضوری':'بررسی ویزیت'
+  if(id===review) return <div className="screen reviewFrame">
+    <img src="./flow/192-9538.png" alt="بررسی ویزیت"/>
+    <button className="hotspot return" aria-label="بازگشت" onClick={back}/>
+    <div className="reviewText">{description||'می‌توانید مشکل را در گفت‌وگو توضیح دهید.'}</div>
+    <button className="hotspot editText" aria-label="ویرایش شرح" onClick={()=>go('209:15173')}/>
+    <button className="hotspot editFile" aria-label="ویرایش پیوست" onClick={()=>go('207:14986')}/>
+    {attachment && <span className="filename">{attachment}</span>}
+    <button className="hotspot editMethod" aria-label="ویرایش روش" onClick={()=>go('192:9396')}/>
+    <label className="agreement"><input type="checkbox" aria-label="پذیرش قوانین و مقررات" checked={visit.online} onChange={event=>update({online:event.target.checked})}/></label>
+    <button className="on-frame primary submitVisit" disabled={!visit.online} onClick={()=>go('192:9578')}>درخواست ویزیت آنلاین</button>
+  </div>
   return <article className="visit">
     <div className="line"><h2>{title}</h2><button className="round" aria-label="بازگشت" onClick={back}><ArrowLeft/></button></div>
     <section>

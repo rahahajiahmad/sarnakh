@@ -1,33 +1,25 @@
-.native {padding-top:14px;display:flex;flex-direction:column;gap:12px}
-.native h2,.native h3,.native p,.native section {margin:6px 0}
-.native .row,.native .search,.native .solid,.native .cta,.categories button,.switch,.banner {display:flex;align-items:center;gap:9px}
-.native .search,.native .solid,.native .cta {justify-content:center}
-.native .search {background:#eaf2f1;border-radius:14px;min-height:48px}
-.banner {justify-content:space-between;background:linear-gradient(115deg,#317169,#052d30);padding:20px;color:white;border-radius:24px}
-.banner strong {font-size:19px}
-.banner p {font-size:12px;margin-bottom:14px}
-.banner button {background:#def4bb;border-radius:12px;padding-inline:15px}
-.banner svg {color:#def4bb;transform:rotate(-10deg)}
-.categories {display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.categories button,.native .request {background:white;border-radius:16px;box-shadow:0 5px 18px #132e2e0b;padding:14px 10px}
-.categories button {font-size:13px;min-height:62px}
-.categories svg:first-child {background:#e5f0dc;padding:6px;border-radius:10px;width:34px;height:34px}
-.categories svg:last-child,.row em,.row b {margin-inline-start:auto}
-.native .row img {border-radius:50%;object-fit:cover}
-.native em {font:normal 12px 'Vazirmatn Variable';background:#e4f5ea;color:#19624c;padding:4px 8px;border-radius:18px}
-.native section .line,.native .request .row {border-top:1px solid #edf0ef;padding-top:12px;margin-top:12px}
-.native .solid {background:#0e4749;color:white;border-radius:12px;padding:10px}
-.native section .cta {margin-top:14px}
-.native .request {text-align:start;padding:16px;overflow-wrap:anywhere}
-.native .request .row {font-size:12px;font-weight:400;flex-wrap:wrap}
-.switch {justify-content:space-around;background:white;border-radius:12px}
-.switch strong {border-bottom:3px solid teal;padding-block:10px}
-.native .dock {position:sticky;bottom:0;margin:auto -16px -24px;background:white;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -4px 20px #1026260a;padding:6px 0 max(8px,env(safe-area-inset-bottom));gap:0}
-.native .dock button {display:grid;justify-items:center;gap:4px;font-size:12px;border:0;background:none;color:#687e7b;padding:6px 0}
-.native .dock [aria-current] {color:#0e4749;font-weight:800}
-.native .dock [aria-current] svg {stroke-width:3}
-.visit textarea {font-size:16px}
-.chatBar {display:flex;align-items:center;background:white;gap:8px;padding:14px 10px}
+﻿.chatBar {display:flex;align-items:center;background:white;gap:8px;padding:14px 10px}
 .chatBar strong {margin-inline-end:auto}
 .chatBar img,.chatBar button {border-radius:50%}
 .chatBar button {width:42px;font-size:22px;background:#edf5f4}
+.description {inset:21.28% 8% auto;width:84%;height:16%;font-size:16px}
+.reviewFrame {aspect-ratio:402/874;container-type:inline-size}
+.reviewFrame .hotspot,.agreement,.submitVisit {position:absolute;left:4%;width:92%;height:5.5%}
+.reviewFrame .return {top:7.8%;width:11%}
+.reviewText,.filename {position:absolute;right:7%;top:53%;width:86%;height:4%;background:white;overflow:auto;overflow-wrap:anywhere;font-size:3.3cqw}
+.filename {top:66%;right:6%;width:24%;height:4%;background:#eef4f4}
+.editText {top:59%}
+.editFile {top:65.9%}
+.editMethod {top:76.9%}
+.agreement {top:83.75%;cursor:pointer}
+.agreement input {position:absolute;right:3.8%;top:29%;height:42%;aspect-ratio:1;margin:0;accent-color:#0e4749}
+.submitVisit {top:90.6%;font-size:3.6cqw;padding:0}
+.count,.formStatus {position:absolute;right:7%;width:86%;background:white;font-size:13px;line-height:1.8}
+.count {top:38%;height:3%}
+.formStatus {top:49.7%;right:4%;width:92%;height:3.5%;background:#f7f7f7;overflow:auto}
+.attach {top:42%;right:7%;width:40%;height:5%}
+.expand {inset:53.8% 4% auto;height:5.7%}
+.continue {inset:90.4% 4% auto;height:6%}
+#previous-attempt {position:absolute;inset:61% 4% auto;display:grid;gap:6px}
+#previous-attempt button,.resume,.formStatus button {border:0;background:#edf5f4;color:#0e4749;border-radius:12px;padding:8px}
+.resume {position:absolute;inset:87.3% 4% auto;height:5%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}

@@ -1,4 +1,4 @@
-import {Pages,pages} from './Pages'
+import './pages.css'
 import {Filter, Conversation} from './Conversation'
 import {VisitPage, Sheet, sheets, booking, review, barrier, initialVisit} from './Visit'
 import React, { useEffect, useState } from 'react'
@@ -104,6 +104,10 @@ function App() {
       setSessionNumber(previous=>previous+1)
       return go('192:9994')
     }
+    if (id===method && label==='بعداً تصمیم می‌گیرم') {
+      setDraft(description)
+      return go(list)
+    }
     if (label === 'درخواست جدید' || (id === home && ['شروع ویزیت', 'ویزیت آنلاین'].includes(label))) return start()
     if (label === 'رد کردن این بخش') { setOptional(false); return go(form) }
     if (id === '192:10019' && label === 'پایان تماس') return back()
@@ -144,30 +148,31 @@ function App() {
     }}/> : activeChat ? <Conversation key={threadKey} id={id} go={go} request={newVisit?description:undefined}
       back={()=>!newVisit&&path.length>1?back():go('192:10211')} messages={threads[threadKey]??[]}
       send={message=>setThreads(previous=>({...previous,[threadKey]:[...(previous[threadKey]??[]),message]}))}/>
-    : pages.includes(id) ? <Pages {...props} start={start} draft={draft}
-        resume={()=>{setDescription(draft);go(form)}}
-        save={()=>{setDraft(description);go(list)}}
-        pay={()=>follow('پرداخت و ورود به گفت‌وگو',[])}/>
-    : id===form ? <article className="visit native">
-        <div className="line"><h2>شرح درخواست</h2><button onClick={back}>بازگشت</button></div>
-        <section><label>چه اتفاقی افتاد؟
-          <textarea rows={5} placeholder="مثلاً از دیشب یخچال صدای تق‌تق می‌دهد." value={description} onChange={e=>setDescription(e.target.value)}/>
-        </label>
-        <small>{description.length.toLocaleString('fa-IR')} نویسه</small>
-        {attachment?<button onClick={()=>setAttachment('')}>حذف پیوست · {attachment}</button>:<button onClick={()=>go('207:14986')}>افزودن عکس یا ویدئو (اختیاری)</button>}</section>
-        <button className="search" aria-expanded={optional} onClick={()=>setOptional(!optional)}>تلاش قبلی (اختیاری)</button>
-        {optional && <section id="previous-attempt">
+    : custom ? <VisitPage {...props}/> : <>
+    <div className="screen" style={{aspectRatio: frame.w + '/' + frame.h}}>
+      <img src={import.meta.env.BASE_URL + 'flow/' + id.replace(':', '-') + '.png'} alt={frame.name}/>
+      {id===form && <>
+        <textarea className="on-frame description" aria-label="شرح درخواست" placeholder="مثلاً از دیشب یخچال صدای تق‌تق می‌دهد." value={description} onChange={e=>setDescription(e.target.value)}/>
+        <span className="count">{description.length.toLocaleString('fa-IR')} نویسه</span>
+        <button className="hotspot attach" aria-label="افزودن عکس" onClick={()=>go('207:14986')}/>
+        <button className="hotspot expand" aria-label="تلاش قبلی (اختیاری)" aria-expanded={optional} onClick={()=>setOptional(!optional)}/>
+        <div className="formStatus">
+          {description.trim()?'': 'برای ادامه، شرح درخواست را بنویسید.'}
+          {attachment && <button onClick={()=>setAttachment('')}>حذف · {attachment}</button>}
+        </div>
+        {optional && <div id="previous-attempt">
           <button onClick={()=>go('211:15723')}>کاری امتحان کرده‌ام</button>
           <button onClick={()=>go('211:15764')}>هنوز کاری نکرده‌ام</button>
           <button onClick={()=>setOptional(false)}>یادم نیست</button>
           <button onClick={()=>{setAttempt('');setResult('');setOptional(false)}}>رد کردن این بخش</button>
-        </section>}
-        <button className="cta" disabled={!description.trim()} onClick={()=>go(method)}>ادامه</button>
-      </article>
-    : custom ? <VisitPage {...props}/> : <>
-    <div className="screen" style={{aspectRatio: frame.w + '/' + frame.h}}>
-      <img src={import.meta.env.BASE_URL + 'flow/' + id.replace(':', '-') + '.png'} alt={frame.name}/>
+        </div>}
+        <button className="on-frame primary continue" disabled={!description.trim()} onClick={()=>go(method)}>ادامه</button>
+      </>}
+      {id===list && draft && <button className="resume" onClick={()=>{setDescription(draft);go(form)}}>ادامهٔ پیش‌نویس · {draft}</button>}
       {frame.items.map(([label, x, y, w, h, reactions], index) => {
+        if (id===form && label==='کادر ورود') return null
+        if (label==='بازگشت' && frame.items.some(item=>item[0]==='محدودهٔ لمس بازگشت')) return null
+        if (label==='محدودهٔ لمس بازگشت') label='بازگشت'
         const actions = reactions?.find(([trigger]) => trigger === 'ON_CLICK' || trigger === 'ON_TAP')?.[2]
         const explicitAction = routes[id]?.[label] ||
           (id === '192:10305' && ['ثبت نتیجه', 'مشکل کاملاً حل شد', 'بهتر شد ولی هنوز مشکل دارد', 'تغییری نکرد', 'هنوز نمی‌دانم'].includes(label))
